@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5">Our Services</h1>
+        <p class="lead">We offer a wide range of specializations to cater to your health needs.</p>
+    </div>
+
+    <div class="row">
+        {% if departments %}
+            {% for department in departments %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ department.name }}</h5>
+                        <p class="card-text">{{ department.description }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col">
+                <p class="text-center">No departments found.</p>
+            </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

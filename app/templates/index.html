@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main>
+    <!-- Hero Section -->
+    <section class="hero-section text-center text-white">
+        <div class="container">
+            <h1 class="display-4">Your Health, Our Priority</h1>
+            <p class="lead">Providing compassionate and comprehensive healthcare for everyone.</p>
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">Book an Appointment Now</a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Join Our Team</a>
+        </div>
+    </section>
+
+    <!-- Value Propositions -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title">For Patients</h3>
+                            <p class="card-text">Easily book appointments, view your medical history, and connect with top specialists. Your health journey, simplified.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title">For Doctors</h3>
+                            <p class="card-text">Manage your schedule, access patient records securely, and focus on what you do best—providing excellent care.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="feature-card h-100">
+                        <div class="card-body">
+                            <h3 class="card-title">For Admins & Staff</h3>
+                            <p class="card-text">Streamline hospital operations, manage doctor schedules, and access comprehensive reports—all in one place.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="mb-5">How It Works</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="step">
+                        <div class="step-icon mb-3">
+                            <i class="bi bi-search fs-1 text-primary"></i>
+                        </div>
+                        <h4>Find Your Doctor</h4>
+                        <p>Search by specialization and see detailed doctor profiles to find the right expert for your needs.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step">
+                        <div class="step-icon mb-3">
+                            <i class="bi bi-calendar2-check fs-1 text-primary"></i>
+                        </div>
+                        <h4>Book Your Slot</h4>
+                        <p>View real-time availability and book your appointment 24/7 from the comfort of your home.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step">
+                        <div class="step-icon mb-3">
+                            <i class="bi bi-heart-pulse fs-1 text-primary"></i>
+                        </div>
+                        <h4>Get Quality Care</h4>
+                        <p>Visit your doctor and access your prescriptions, reports, and medical history online anytime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Statistics -->
+    <section class="py-5 text-center text-white" style="background-color: var(--primary-color);">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 col-6">
+                    <h3 class="display-5">50+</h3>
+                    <p>Specialist Doctors</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h3 class="display-5">10k+</h3>
+                    <p>Patients Helped</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h3 class="display-5">24/7</h3>
+                    <p>Online Booking</p>
+                </div>
+                <div class="col-md-3 col-6">
+                    <h3 class="display-5">98%</h3>
+                    <p>Patient Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patient Testimonials -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">What Our Patients Say</h2>
+            <div class="row">
+                <div class="col-md-6 mx-auto">
+                    <div class="testimonial text-center">
+                        <p class="lead">"Booking an appointment was so easy, and having all my medical records in one place is incredibly helpful! The platform is user-friendly and efficient."</p>
+                        <footer class="blockquote-footer mt-3">S. Kumar</footer>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meet Our Doctors -->
+    <section class="py-5">
+        <div class="container text-center">
+            <h2 class="mb-5">Meet Our Top Doctors</h2>
+            <div class="row">
+                {% for doctor in doctors %}
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <img src="https://i.pravatar.cc/150?u={{ doctor.user.username }}" class="rounded-circle mb-3" alt="Dr. {{ doctor.name }}" style="width: 100px; height: 100px;">
+                            <h5 class="card-title">Dr. {{ doctor.name }}</h5>
+                            <p class="card-text text-muted">{{ doctor.specialization.name if doctor.specialization else 'General Practitioner' }}</p>
+                            <a href="#" class="btn btn-outline-primary">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="bg-dark text-white pt-5 pb-4">
+    <div class="container text-center text-md-start">
+        <div class="row">
+            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold text-primary">MediConnect</h5>
+                <p>Your trusted partner in health. Providing seamless access to quality medical care.</p>
+            </div>
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold">Quick Links</h5>
+                <p><a href="{{ url_for('index') }}" class="text-white">Home</a></p>
+                <p><a href="#" class="text-white">Find a Doctor</a></p>
+                <p><a href="{{ url_for('login') }}" class="text-white">Login</a></p>
+            </div>
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                <h5 class="text-uppercase mb-4 fw-bold">Contact</h5>
+                <p><i class="bi bi-geo-alt-fill me-3"></i> 123 Health St, Wellness City, 45678</p>
+                <p><i class="bi bi-envelope-fill me-3"></i> contact@mediconnect.com</p>
+                <p><i class="bi bi-telephone-fill me-3"></i> + 01 234 567 88</p>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="text-center">
+            <p>© 2025 MediConnect. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <h1 class="mb-4">Admin Dashboard</h1>
+
+    <!-- Stats Cards -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="stat-card bg-stat-doctors">
+                <h3>{{ doctors }}</h3>
+                <p>Total Doctors</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card bg-stat-patients">
+                <h3>{{ patients }}</h3>
+                <p>Total Patients</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card bg-stat-appointments">
+                <h3>{{ appointments }}</h3>
+                <p>Total Appointments</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <!-- Admin Actions -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    Management Actions
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><a href="{{ url_for('add_department') }}">Add New Department</a></li>
+                    <li class="list-group-item"><a href="{{ url_for('add_doctor') }}">Add New Doctor</a></li>
+                    <li class="list-group-item"><a href="{{ url_for('doctors') }}">View & Manage Doctors</a></li>
+                    <li class="list-group-item"><a href="{{ url_for('admin_patients') }}">View & Manage Patients</a></li>
+                    <li class="list-group-item"><a href="{{ url_for('admin_appointments') }}">View All Appointments</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Search Functionality -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    Search
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('search') }}" method="get">
+                        <div class="mb-3">
+                            <label for="search_query" class="form-label">Search Query</label>
+                            <input type="text" class="form-control" id="search_query" name="search_query" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="search_type" class="form-label">Search For</label>
+                            <select class="form-select" id="search_type" name="search_type">
+                                <option value="patient">Patient</option>
+                                <option value="doctor">Doctor</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

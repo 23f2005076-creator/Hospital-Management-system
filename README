@@ -1,0 +1,63 @@
+Setup & Run
+
+Clone the repository (if not already done):
+
+git clone git remote add origin https://github.com/SAHAYAHENIHT/Hospital_Management.git
+git branch -M main
+git push -u origin main
+cd Hospital_Management
+
+
+Create a virtual environment:
+
+python -m venv .venv
+
+
+Activate the virtual environment:
+
+Windows:
+
+.venv\Scripts\activate
+
+
+Linux / macOS:
+
+source .venv/bin/activate
+
+
+Install dependencies:
+
+pip install -r requirements.txt
+pip install Flask-Migrate email_validator
+
+
+Set Flask app environment variable:
+
+Windows:
+
+set FLASK_APP=run.py
+
+
+Linux / macOS:
+
+export FLASK_APP=run.py
+
+
+Run the Flask server:
+
+flask run
+
+
+Open your browser:
+
+http://127.0.0.1:5000
+
+Notes
+
+Always run inside the virtual environment; do not deactivate .venv while running.
+
+To stop the server, press CTRL + C.
+
+To deactivate the virtual environment after use:
+
+deactivate

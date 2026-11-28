@@ -1,0 +1,141 @@
+/* Hospital Management System - Custom Styles */
+
+:root {
+    --primary-color: #007bff; /* A professional blue */
+    --secondary-color: #28a745; /* A calming green */
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --text-color: #495057;
+    --font-family: 'Poppins', sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    background-color: #f4f7f6;
+}
+
+.navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.navbar-brand {
+    color: var(--primary-color) !important;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: var(--dark-color) !important;
+}
+
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+/* Hero Section */
+.hero-section {
+    background: url('../images/hero-background.jpg') no-repeat center center;
+    background-size: cover;
+    color: white;
+    padding: 10rem 0;
+    text-align: center;
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 123, 255, 0.7); /* Blue overlay */
+    z-index: 0; /* Lower z-index */
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1; /* Higher z-index */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* Feature Cards */
+.feature-card {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    background-color: #ffffff; /* Ensure cards have a background */
+}
+
+.feature-card:hover {
+    transform: translateY(-5px); /* Reduced movement */
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+.feature-card .card-body {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+}
+
+/* Specific styles for image-based cards if they are used elsewhere */
+.feature-card-image {
+    color: white;
+}
+
+.feature-card-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+}
+
+.feature-card-patients {
+    background: url('../images/patients-card.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.feature-card-doctors {
+    background: url('../images/doctors-card.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.footer {
+    background-color: var(--dark-color);
+    color: white;
+}

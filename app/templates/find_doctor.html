@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5">Find a Doctor</h1>
+        <p class="lead">Search for the right specialist for your needs.</p>
+    </div>
+
+    <div class="row">
+        {% if doctors %}
+            {% for doctor in doctors %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <img src="https://i.pravatar.cc/150?u={{ doctor.user.username }}" class="rounded-circle mb-3" alt="Dr. {{ doctor.name }}">
+                        <h5 class="card-title">Dr. {{ doctor.name }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ doctor.specialization.name if doctor.specialization else 'General Practitioner' }}</h6>
+                        <p class="card-text">Availability: {{ doctor.availability }}</p>
+                        <a href="{{ url_for('book_appointment', doctor_id=doctor.id) }}" class="btn btn-primary">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col">
+                <p class="text-center">No doctors found.</p>
+            </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}
